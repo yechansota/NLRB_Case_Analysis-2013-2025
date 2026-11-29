@@ -1,11 +1,11 @@
-# Predicting Unionization Risk from NLRB Case Data (2013 Q1 – 2025 Q3)
+# Analyzing Labor-Relations Conflict & Representation Dynamics from NLRB Case Data (2013 Q1 – 2025 Q3)
 -----
 
 ## Project Motivation
 
-Collective bargaining is a labor relations event that no HR practitioner can afford to ignore, regardless of industry or geography. Watching South Korea’s semiconductor sector experience a sharp surge in union organizing activity raised a question I could not let go: can the conditions that lead to union formation in the United States be detected and measured *before* a petition is filed, using publicly available data?
+Collective bargaining is a labor relations event that no HR practitioner can afford to ignore, regardless of industry or geography. Watching South Korea’s semiconductor sector experience a sharp surge in union organizing activity raised a question I could not let go: can the workplace conditions associated with union representation petitions in the United States be detected and measured *before* a petition is filed, using publicly available data?
 
-This project is my attempt to answer that question quantitatively. It is grounded entirely in official NLRB case records — government-sourced, reproducible, and verifiable. The intended audience is employer-side labor relations professionals, HR executives, and management-side counsel who need an early-warning framework for anticipating organizing activity at their facilities.
+This project is my attempt to answer that question quantitatively. It is grounded entirely in official NLRB case records — government-sourced, reproducible, and verifiable. The intended audience includes labor relations practitioners, HR leaders, researchers, and policy analysts seeking an objective, early-warning compliance framework to address workplace grievances and reduce costly labor disputes.
 
 -----
 
@@ -102,11 +102,9 @@ Aggregated panel dataset. Each row is one state in one calendar quarter. This is
 
 We conceptualize the path to unionization as a four-stage pipeline. Each stage is observable in NLRB data:
 
-```
-Level 1 Level 2 Level 3 Level 4
-ULP Charge Filed → RC Petition Filed → Election Held → Union Certified
-(Grievance expressed) (Formal organizing) (Voting stage) (Contract begins)
-```
+    Level 1                 Level 2                Level 3          Level 4
+    ULP Charge Filed   →    RC Petition Filed  →   Election Held →  Union Certified
+    (Grievance expressed)   (Formal organizing)    (Voting stage)   (Contract begins)
 
 The central research question is: **What quantitative factors predict whether a workplace progresses from Level 1 to Level 2?** In other words, when does simmering discontent (ULP filings) turn into organized action (a union election petition)?
 
@@ -138,11 +136,11 @@ Not all complaints are equal. The type of ULP allegation matters more than the v
 |**Bargaining Refusal** (8(a)(5) violations) |β = +0.042, p = .10 |Marginally significant. Refusal to negotiate with existing unions sparks new organizing at nearby facilities. |
 |**Retaliation** (discharge for concerted activity)|β = -0.013, p = .58 |Not significant in the state-quarter panel — retaliation cases concentrated at already-unionized workplaces make this a weak panel-level predictor, though the case-level Cox PH does capture a strong Selection Effect (see D2).|
 
-**Practical takeaway for employers:** Discrimination cases in your region’s prior quarter are the single most reliable advance signal for incoming RC petitions. Combined with the Cox PH and DiD evidence, three independent identification strategies now point at discrimination as the central catalyst variable. An internal audit of workplace policies remains valuable for compliance, but discrimination prevention is the highest-ROI organizing-prevention lever.
+**Practical takeaway for practitioners:** Discrimination cases in a region’s prior quarter are the single most reliable advance signal for incoming RC petitions. Combined with the Cox PH and exploratory DiD results, multiple analytical methods point to alleged discrimination as the central catalyst variable. An internal audit of workplace policies remains valuable for compliance, and ensuring fair, non-discriminatory discipline is the highest-impact workplace-compliance and conflict-resolution lever.
 
-### Finding 3: The Cemex Doctrine Changed the Game
+### Finding 3: The Cemex Doctrine Changed the Landscape
 
-The NLRB’s August 2023 *Cemex Construction* decision fundamentally altered the organizing landscape. Our data shows:
+The NLRB’s August 2023 *Cemex Construction* decision substantially altered the regulatory landscape. Our data shows:
 
 |Metric |Pro-Labor Expansion|Employer-Favorable|Labor Restoration|Cemex Era|
 |------------------------------------|-------------------|------------------|-----------------|---------|
@@ -150,7 +148,9 @@ The NLRB’s August 2023 *Cemex Construction* decision fundamentally altered the
 |Certification success rate |48.6% |51.4% |55.0% |**55.6%**|
 |Coercive Rules allegations (% of CA)|7.8% |6.2% |9.1% |**11.5%**|
 
-The Cemex Era regime has the highest petition volume, highest success rate, and highest prevalence of Coercive Rules allegations in the dataset. All differences are statistically significant (Kruskal-Wallis p < .001 for volume; Chi-square p < .001 for certification rates). Under the current legal framework, employers face a structurally higher baseline risk of organizing. The margin for error in labor relations compliance has narrowed — mistakes in election conduct can now result in automatic bargaining orders rather than re-run elections.
+The Cemex Era regime has the highest petition volume, highest success rate, and highest prevalence of Coercive Rules allegations in the dataset. All differences are statistically significant (Kruskal-Wallis p < .001 for volume; Chi-square p < .001 for certification rates). Under this legal framework, the margin for error in labor relations compliance narrowed substantially — election-period misconduct can result in mandatory bargaining orders rather than re-run elections.
+
+*2026 Legal Status Note: Following the 2023 Cemex ruling, federal appellate litigation continues to shape enforcement boundaries—including 2026 Sixth and Ninth Circuit proceedings addressing the scope of Cemex bargaining orders. Because this dataset covers filings through September 30, 2025, findings reflect pre-2026 appellate posture and should be updated as circuit precedent settles.*
 
 ### Finding 4: Discrimination Cases Are the Strongest Trigger for Organizing
 
@@ -165,28 +165,28 @@ Cox Proportional Hazards survival analysis tracked 80,529 employers from their f
 
 **Robustness check on discrimination effect.** We verified the discrimination effect across five model specifications: univariate (HR=1.73), with employer size control (HR=1.72), comparing with and without retaliation (raw event rates 2.30% vs 1.11%), period-stratified, and with allegation count instead of discrimination. All specifications produce a strong, significant accelerating effect. Most striking, the discrimination effect intensifies dramatically over time: HR = 1.44 (Pro-Labor Expansion) → 1.54 (Employer-Favorable) → 2.36 (Labor Restoration) → **4.07 (Cemex Era)**. The Cemex Doctrine appears to have amplified the organizing-trigger effect of discrimination cases by roughly 2.4×.
 
-A single high-profile termination perceived as discriminatory is the most dangerous catalyst for organizing — and that danger has increased substantially under the current regulatory environment.
+A single high-profile termination perceived as discriminatory is the strongest catalyst for formal organizing — and that sensitivity increased substantially under the post-2023 regulatory environment.
 
 ### Finding 5: 29.9% of Petitioned Workplaces Had Prior ULP History
 
-Nearly three in ten workplaces that received an RC petition had at least one prior CA charge on record. The median time from the most recent CA filing to an RC petition was **248 days (approximately 4 months)**. The 8-month window after a ULP charge is the critical intervention period.
+Nearly three in ten workplaces that received an RC petition had at least one prior CA charge on record. The median time from the most recent CA filing to an RC petition was **248 days (approximately 8 months)**. The 8-month window after a ULP charge is the critical period for proactive compliance review and grievance resolution.
 
 ### Finding 6: Southern States Show Differentiated Organizing Patterns
 
 While traditional union strongholds (CA, NY, IL) maintain steady volumes, the South shows a sharp split between two patterns. Southern Industrial Belt states with concentrations of foreign manufacturer investment (TN, NC, GA, AL, KY, SC, MS) show substantial Cemex Era growth — Tennessee +86% over Employer-Favorable-era baseline, Kentucky +52%, Georgia +46%, North Carolina +40%. By contrast, traditional South states (LA, FL, TX) follow other trajectories. This pattern suggests that organizing is expanding into regions where workforce composition has shifted toward larger industrial employers, particularly EV and auto manufacturing.
 
-### Finding 7: Cemex Doctrine as Natural Experiment — Causal Evidence
+### Finding 7: Cemex Doctrine as a Natural Experiment — Suggestive Evidence
 
-To strengthen the causal interpretation of the discrimination effect, we treat the August 25, 2023 Cemex Doctrine as a natural experiment. We compare matched 12-month windows on either side of the policy change (Aug 2022 – Aug 2023 vs. Aug 2023 – Aug 2024), using employers without discrimination allegations as a control group:
+To explore whether the *Cemex* shift amplified the discrimination effect, we examine the August 25, 2023 *Cemex* decision as a quasi-experimental policy change. We compare matched 12-month windows on either side of the ruling (Aug 2022 – Aug 2023 vs. Aug 2023 – Aug 2024), using employers without discrimination allegations as a comparison group:
 
 |Group |Pre-Cemex 180-day RC rate|Cemex Era 180-day RC rate|Within-group change|
 |------------------------------|-------------------------|-------------------------|-------------------|
 |No discrimination allegation |0.301% |0.225% |-0.076 pp |
 |With discrimination allegation|0.916% |1.466% |**+0.550 pp** |
 
-**Difference-in-Differences estimate: +0.627 percentage points.** Block-bootstrap 95% CI: [-0.032, +1.308] pp; p = 0.096. The estimate is marginally significant (p < .10 but not p < .05) — strong enough to be informative, but not so strong as to be conclusive on its own. We interpret this as supportive evidence that Cemex Doctrine *causally* amplified the organizing-trigger effect of discrimination cases beyond what would be expected from secular trends or selection effects alone.
+**Difference-in-Differences estimate: +0.627 percentage points.** Block-bootstrap 95% CI: [-0.032, +1.308] pp; p = 0.096. Because the 95% confidence interval crosses zero and the estimate is marginally significant (p < .10 but not p < .05), this result should not be read as standalone causal proof. Rather, we interpret it as *suggestive evidence* consistent with the hypothesis that the Cemex Doctrine amplified the organizing-trigger effect of discrimination cases beyond secular trends alone.
 
-In relative terms, discrimination allegations roughly doubled the 180-day RC conversion rate before Cemex (0.32% → 0.91%), and tripled it after Cemex (0.24% → 1.45%). The Cox PH and the DiD analyses converge on the same finding via independent identification strategies, which strengthens confidence in the result.
+In relative terms, discrimination allegations roughly tripled the 180-day RC conversion rate before Cemex (0.301% → 0.916%, ~3.0×) and increased it more than sixfold after Cemex (0.225% → 1.466%, ~6.5×). The Cox PH and exploratory DiD analyses point in the same direction via independent specifications, which adds contextual confidence to the pattern.
 
 -----
 
@@ -200,7 +200,7 @@ In relative terms, discrimination allegations roughly doubled the 180-day RC con
 |**Cox Proportional Hazards** |Identify employer-level risk factors for CA → RC transition |Time-to-event framework with right-censoring at 3 years |
 |**Kaplan-Meier + Log-Rank** |Compare survival curves across policy regimes |Non-parametric, no distributional assumptions |
 |**Hansen Threshold Regression** |Test for non-linear breakpoints in ULP → RC relationship |Grid search with block bootstrap p-values |
-|**Difference-in-Differences** |Causal estimation of Cemex Doctrine effect on discrimination → organizing|Matched 12-month windows, linear probability model with state-clustered block bootstrap|
+|**Difference-in-Differences** |Exploratory quasi-experimental estimation of Cemex Doctrine interaction |Matched 12-month windows, linear probability model with state-clustered block bootstrap|
 |**Kruskal-Wallis + Mann-Whitney**|Compare distributions across regimes |Non-parametric tests for monthly filing rates |
 |**Chi-Square** |Compare certification rates across regimes |Contingency table analysis |
 
@@ -227,17 +227,16 @@ The Cemex Era regime currently spans only 25 months (August 2023 – September 2
 
 **4. Are the patterns we identify driven by direct causation, by employer-level marker effects, or by both?**
 
-All findings are derived from observational NLRB records, not from a randomized experimental design. The discrimination → organizing finding, in particular, may reflect a direct catalyst effect (a discrimination event galvanizes coworker mobilization) or may reflect a marker effect (discrimination is a visible symptom of broader hostile management culture, and the underlying culture is what drives organizing). The Cemex DiD analysis (Finding 7) provides the strongest causal lens currently available within this dataset, and both interpretations of the discrimination finding support the same practical recommendation. But the underlying mechanism cannot be fully resolved without firm-level survey data on management practices and employee sentiment.
+All findings are derived from observational NLRB records, not from a randomized experimental design. The discrimination → organizing finding, in particular, may reflect a direct catalyst effect (a discrimination event galvanizes coworker mobilization) or may reflect a marker effect (discrimination is a visible symptom of broader hostile management culture, and the underlying culture is what drives organizing). The exploratory Cemex DiD analysis (Finding 7) provides an additional quasi-experimental lens within this dataset, and both interpretations support the same compliance recommendation. Still, the underlying mechanism cannot be fully resolved without firm-level survey data on management practices and employee sentiment.
 
 **5. What would a properly identified study of labor market pressure look like?**
 
 We initially merged Census Bureau Quarterly Workforce Indicators (QWI) to test whether wage stagnation and falling turnover predict organizing. We removed those analyses from the final report after concluding that uncontrolled state-level inflation differentials (state CPI variation up to 21%) and the inability to separate voluntary from involuntary turnover (QWI does not provide this split) compromised the validity of the wage and turnover coefficients. A future study using BLS Regional CPI for proper real-wage construction and BLS JOLTS data for voluntary quit rates separated from layoffs would test the Hirschman Exit-Voice mechanism more rigorously than was possible here.
 
 -----
-
 ## Figures
 
-All figures are generated by `scripts/04_visualizations.py` and saved to the `figures/` directory.
+All figures are generated by `04_visualizations.py`.
 
 **COVID-19 annotation.** Chart A1 carries a dedicated COVID-19 overlay (described in detail in its section). This annotation was added because the pandemic’s acute disruption period (March–September 2020) falls entirely within the Employer-Favorable administrative regime. Without a visual marker, a reader could incorrectly attribute the 2020 RC petition trough — the lowest monthly total in the entire 12.75-year dataset — to NLRB policy effects rather than to the pandemic-driven shutdown of normal business and legal activity. No other chart carries this annotation; A2 through D3 aggregate data to the regime, employer, or DiD-cohort level, where the monthly shock is absorbed and does not require separate notation.
 
@@ -245,6 +244,8 @@ All figures are generated by `scripts/04_visualizations.py` and saved to the `fi
 
 ### F1. Executive Summary — Key Metrics
 
+<img width="2696" height="1530" alt="f1_kpi_summary" src="https://github.com/user-attachments/assets/62d9dede-e98a-450d-aa43-636344bf0387" />
+<img width="2556" height="1111" alt="a1_monthly_timeseries" src="https://github.com/user-attachments/assets/2bf5e391-709b-421f-afc6-865fcdefcc81" />
 
 **The 6 metrics and why each was chosen.**
 
@@ -255,12 +256,14 @@ All figures are generated by `scripts/04_visualizations.py` and saved to the `fi
 - **79 cases** — The Cemex Era ULP accumulation threshold (γ) from the Hansen threshold regression. When a state reaches 79 CA filings in a single quarter, the marginal effect of each additional filing on RC petition volume increases. Under prior regimes this threshold was substantially higher (90–126 cases), meaning the current regulatory environment converts worker discontent into formal organizing activity at a lower friction point.
 - **29.9%** — The share of facilities that received an RC petition and had at least one prior CA charge on record at the same employer, within a three-year lookback window. Nearly three in ten petitioned workplaces had a detectable complaint history before the union election campaign began.
 
-**What practitioners should see.** These six numbers constitute a minimum viable risk briefing. Any labor relations team that can track its facilities against these benchmarks — charge recency, charge type, regional certification rates, and state-level ULP volume — has the inputs needed to identify elevated organizing risk before a petition is filed.
+**What practitioners should see.** These six numbers constitute a minimum viable compliance-monitoring briefing. Any labor relations team that tracks its facilities against these benchmarks — charge recency, charge type, regional certification rates, and state-level ULP volume — has the inputs needed to identify unresolved workplace grievances early.
 
 -----
 
 ### A1. Monthly NLRB Filings, 2013–2025
-<img width="2556" height="1111" alt="Monthly NLRB Filings" src="https://github.com/user-attachments/assets/078a9c8a-8722-4b3e-ada0-ac07adf44aac" />
+
+<img width="2556" height="1111" alt="a1_monthly_timeseries" src="https://github.com/user-attachments/assets/b11e19bd-9003-47b9-8fe4-4ad6e772e098" /><img width="2020" height="1178" alt="a2_period_bars" src="https://github.com/user-attachments/assets/3655f1b6-1db4-465b-9521-4d03c1a8c40b" />
+
 
 **What this chart shows.** A dual-axis time series covering every month from January 2013 through September 2025. The left vertical axis and the dark ink line track monthly CA filings — charges alleging employer unfair labor practices under Section 8(a) of the NLRA. The right vertical axis and the **GT Focus Gold** line track monthly RC petition filings — formal worker requests to hold a union representation election. Four alternating parchment and off-white background bands mark the four presidential policy regimes, allowing the viewer to simultaneously read absolute filing volumes and the policy context in which they occurred.
 
@@ -273,14 +276,12 @@ All figures are generated by `scripts/04_visualizations.py` and saved to the `fi
 - Sustained elevated activity from August 2023 onward under the Cemex Era regime, with RC petitions consistently above 170 per month.
 - A repeating seasonal pattern: filings peak in March and trough in December each year. Any forecasting model built on this data must include seasonal controls.
 
-**What practitioners should see.** The GT Focus Gold line is the leading indicator to watch. When RC petitions in your region have been climbing for two or more consecutive months, ULP charges tend to follow within one to two quarters — or have already been filed. This chart provides the macro backdrop against which any facility-level alert should be contextualized.
+**What practitioners should see.** The GT Focus Gold line is the leading indicator to watch. When RC petitions in a region have been climbing for two or more consecutive months, ULP charges tend to follow within one to two quarters — or have already been filed. This chart provides the macro backdrop against which any facility-level alert should be contextualized.
 
 -----
 
 ### RC Petition Volume & Union Win Rate by Policy Regime
-
-<img width="2020" height="1178" alt="RC Petition Volume   Union Win Rate by Policy Regime" src="https://github.com/user-attachments/assets/59199582-adfc-4a08-b3af-d3413ce530ce" />
-
+<img width="2020" height="1178" alt="a2_period_bars" src="https://github.com/user-attachments/assets/9d3444c6-1484-4a57-b9b2-b30354fef8d5" />
 
 **What this chart shows.** A paired visualization comparing the four administrative periods on two dimensions simultaneously. The vertical bars (left axis) show the monthly average number of RC petitions filed during each regime. All four bars share a uniform muted gray color so the visual focus rests on bar height, not on the regime color coding. The GT Focus Gold line with circular markers (right axis) shows the union certification rate — the percentage of closed RC cases in which the union won the election and received NLRB certification — for each regime. Percentage labels are positioned directly above each marker to maintain a clean reading line.
 
@@ -290,13 +291,13 @@ The two metrics move in the same direction across all four regimes. Monthly peti
 
 The Employer-Favorable bar incorporates the COVID-19 pandemic trough (see A1). Without COVID, the Employer-Favorable-era figure would be moderately higher, though still the lowest of any full-year administrative period in the dataset.
 
-**What practitioners should see.** The rightmost bar and the rightmost marker on the certification line define the current operating environment. Any risk threshold or union-avoidance playbook calibrated on Employer-Favorable-era parameters is underestimating both the volume and the success probability of current organizing activity. The regime shift from Employer-Favorable to Cemex Era represents a 37% increase in petition volume and a 5 percentage-point increase in union win probability.
+**What practitioners should see.** The rightmost bar and the rightmost marker on the certification line define the post-2023 operating environment. Any compliance benchmark or labor-relations framework calibrated on Employer-Favorable-era parameters underestimates both the volume and the certification rate of recent representation activity. The regime shift from Employer-Favorable to Cemex Era represents a 37% increase in petition volume and a 5 percentage-point increase in union certification rate.
 
 -----
 
 ### Annual RC Petitions by State — Top 20 States
 
-<img width="1697" height="1793" alt="Annual RC Petitions by State - Top 20" src="https://github.com/user-attachments/assets/c9469dd5-574e-4f9d-8d46-cf35a6772e33" />
+<img width="1697" height="1793" alt="b1_state_heatmap" src="https://github.com/user-attachments/assets/7eb4f52d-f1e6-47dd-bf36-4fbd6020239c" />
 
 **What this chart shows.** A heatmap in which the 20 states with the highest total RC petition volume across the full study period are listed on the vertical axis, and the four administrative regimes appear as columns on the horizontal axis. Each cell displays the annualized petition count for that state-regime combination — calculated by dividing the total petitions filed during the regime by the number of years in that regime (Pro-Labor Expansion: 4.05 years; Employer-Favorable: 4.0 years; Labor Restoration: 2.59 years; Cemex Era: 2.10 years). Annualizing removes the distortion caused by regimes of unequal length. Color intensity scales from pale blue (low annual volume) to deep GT Navy (high annual volume), using a custom two-tone gradient anchored to GT Navy.
 
@@ -304,15 +305,14 @@ The Employer-Favorable bar incorporates the COVID-19 pandemic trough (see A1). W
 
 California, New York, Illinois, and Pennsylvania occupy the top four rows across all regimes — these are states with large workforces, established union infrastructure, and long histories of labor organizing. Their cells darken only modestly across regimes, meaning they are consistently high-volume regardless of who controls the NLRB.
 
-The analytically important signal is in the middle of the chart. States such as Washington, Oregon, Colorado, and North Carolina show significant darkening in the Cemex Era column relative to their Employer-Favorable-era baseline. This pattern indicates geographic expansion: the post-2021 organizing wave is not simply a recovery of activity in traditional union strongholds but a broadening of organizing into states that historically had lower union density. This is consistent with the Starbucks campaign strategy of targeting non-traditional markets and with the Cemex Doctrine making it easier to achieve certification in any jurisdiction.
+The analytically important signal is in the middle of the chart. States such as Washington, Oregon, Colorado, and North Carolina show significant darkening in the Cemex Era column relative to their Employer-Favorable-era baseline. This pattern indicates geographic expansion: the post-2021 organizing wave is not simply a recovery of activity in traditional union strongholds but a broadening of organizing into states that historically had lower union density. This is consistent with the Starbucks campaign strategy of targeting non-traditional markets and with the Cemex Doctrine changing election dynamics across jurisdictions.
 
-**What practitioners should see.** Compare the color intensity of your state’s row from left (Employer-Favorable) to right (Cemex Era). If the rightmost cell is noticeably darker, your state is on an accelerating trajectory. Multi-state employers should rank their facility states by this gradient — the states with the largest left-to-right darkening are the regions where proactive investment in labor relations infrastructure is most warranted.
+**What practitioners should see.** Compare the color intensity of a state’s row from left (Employer-Favorable) to right (Cemex Era). If the rightmost cell is noticeably darker, that state is on an accelerating trajectory. Multi-state employers should rank their facility states by this gradient — the states with the largest left-to-right darkening are the regions where proactive investment in employee-relations and compliance infrastructure is most warranted.
 
 -----
 
 ### Southern States — Annualized RC Petitions
-
-<img width="1678" height="1639" alt="Southern States - Annualized RC Petitions" src="https://github.com/user-attachments/assets/08b9cdd9-d07e-49f5-9317-0d1b057d18a6" />
+<img width="1678" height="1639" alt="b2_southern_heatmap" src="https://github.com/user-attachments/assets/789827ea-6548-4888-b23f-8c1dc58a6708" />
 
 **What this chart shows.** A focused heatmap covering only the 13 Southern U.S. states (Census Bureau South Region: AL, AR, FL, GA, KY, LA, MS, NC, OK, SC, TN, TX, VA, WV — minus DC) with the same four-period column structure and the same GT Navy intensity scale used in B1. Southern Industrial Belt states with concentrated foreign manufacturer investment (KY, TN, GA, AL, SC, NC, MS — automotive and EV plants: Hyundai, Toyota, Volkswagen, BMW, Mercedes, Volvo, Rivian) are indicated in the text below the chart. States are sorted by total petition volume across all four periods.
 
@@ -324,13 +324,11 @@ The South does not move as a single block. Three distinct patterns emerge:
 - **Stable high-volume states.** Texas and Florida remain the highest-volume Southern states by absolute count, but their growth rates are moderate (TX +16%, FL +20%) — large workforce bases generate steady filing volumes regardless of regime.
 - **Persistent low-activity states.** Mississippi, Arkansas, and West Virginia maintain very low annualized petition counts (under 6 per year) throughout the study period. Smaller workforces and the historic absence of large-scale industrial concentration limit the organizing pipeline.
 
-**What practitioners should see.** For employers operating in the Southern Industrial Belt, the data signals a structurally different organizing environment than the broader Southern norm. Right-to-work statutes in these states constrain post-certification union security but do not affect federal election rules or Cemex Doctrine remedies. Facilities in TN, NC, KY, and GA — particularly those in the EV and foreign-automotive supply chain — should expect organizing risk levels closer to those documented in WA, OR, and CO than to the historical Southern baseline.
+**What practitioners should see.** For employers operating in the Southern Industrial Belt, the data signals a structurally different labor-relations environment than the broader Southern norm. Right-to-work statutes in these states constrain post-certification union security but do not affect federal election rules or NLRB remedies. Facilities in TN, NC, KY, and GA — particularly those in the EV and foreign-automotive supply chain — should benchmark their compliance readiness against higher-activity regions rather than historical Southern baselines.
 
 -----
+[c1_theme_heatmap.png]<img width="2347" height="1031" alt="c1_theme_heatmap" src="https://github.com/user-attachments/assets/10a1ac28-a1cf-47ce-92ff-9b5628b76473" />
 
-### ULP Allegation Prevalence by Policy Regime
-
-<img width="2347" height="1031" alt="ULP Allegation Prevalence by Policy Regime" src="https://github.com/user-attachments/assets/7704c554-1249-4a19-9e79-b004ef6fa904" />
 
 **What this chart shows.** A heatmap with nine allegation themes on the vertical axis and the four policy regimes on the horizontal axis. Each cell shows the percentage of CA cases filed in that regime that contained the given allegation type. Allegation types were extracted from the NLRB Allegations field using structured regex patterns against 55 unique NLRB-coded phrases. Color intensity scales from white (low prevalence) to deep GT Navy (high prevalence). The chart is read row-by-row: a row that darkens consistently from left to right indicates a theme that is growing across regimes.
 
@@ -340,13 +338,14 @@ The “Coercive Rules” row is the most dramatic. It darkens from 6.2% under Em
 
 “Retaliation” (discharge or discipline for concerted activity under Section 8(a)(1)) shows steady growth from 26% to 30% across all four regimes. “Bargaining Refusal” (Section 8(a)(5)) remains the highest-volume allegation type at 35–41%, but it is structurally different from the others: 8(a)(5) charges arise primarily at already-unionized workplaces where an employer refuses to negotiate in good faith, not at organizing targets. The “Discrimination” row (Section 8(a)(3)) is moderate in prevalence (15–19%) but is the most consequential for escalation risk — see chart D2.
 
-**What practitioners should see.** The “Coercive Rules” column under Cemex Era is the most directly actionable finding in the entire dataset. Every employer-side labor attorney should audit the company’s employee handbook, attendance policy, social media policy, solicitation and distribution rule, and any confidentiality policy governing wages or working conditions against the *Stericycle* standard. These are the charges that are growing fastest, they are the charges that employers most directly control, and they are the charges whose underlying conduct is most correctable without litigation.
+**What practitioners should see.** The “Coercive Rules” column under Cemex Era is the most directly actionable compliance finding in the entire dataset. Labor relations teams should audit employee handbooks, attendance policies, social media policies, solicitation and distribution rules, and confidentiality policies governing wages or working conditions against the *Stericycle* standard. These are the charges growing fastest and the ones most directly correctable through proactive policy compliance.
 
 -----
 
 ### Time to First Union Petition After Initial ULP Charge
 
-<img width="1944" height="1303" alt="Time to First Union Petition After Initial ULP Charge" src="https://github.com/user-attachments/assets/1af1e0c5-676d-4a1f-9dc9-ccf9b009537b" />
+<img width="1944" height="1303" alt="d1_survival_curves" src="https://github.com/user-attachments/assets/d7131e88-74db-471c-b210-13f6b5ca9e8e" />
+
 
 **What this chart shows.** Kaplan-Meier survival curves estimated for 80,529 unique employers, each tracked from the date of their first CA charge through either their first RC petition (the event) or the end of the study period (right-censoring). Survival is defined as the probability that an employer has not yet received an RC petition at a given number of days after the first CA charge. Each of the four administrative periods is plotted as a separate step-function curve with a faint confidence band. The four curves are colored in the regime palette: slate gray (Pro-Labor Expansion), ink black (Employer-Favorable), GT Navy (Labor Restoration), and GT Focus Gold (Cemex Era).
 
@@ -363,8 +362,8 @@ Log-rank tests confirm that the Pro-Labor Expansion curve is statistically diffe
 -----
 
 ### Risk Factors for CA → RC Transition — Cox Proportional Hazards
+<img width="2017" height="1217" alt="d2_forest_plot" src="https://github.com/user-attachments/assets/9f7fc500-8771-42f1-b6b8-fd15e61f6358" />
 
-<img width="2017" height="1217" alt="Risk Factors for CA-RC Transition Cox Proportional Hazards" src="https://github.com/user-attachments/assets/69247edb-1123-486b-8d6d-ed0477107f15" />
 
 **What this chart shows.** A forest plot displaying the hazard ratios, 95% confidence intervals, and statistical significance of the seven case-level allegation and structural factors from the Cox proportional hazards model. Administrative period dummies (Employer-Favorable, Labor Restoration, Cemex Era) were included in the model fit to control for time-varying baseline hazards but are excluded from the visual display because their effects are already shown in chart D1 and would otherwise compete with the case-level factors that are the focus of this chart.
 
@@ -372,106 +371,39 @@ The horizontal axis represents the hazard ratio — the multiplicative change in
 
 **What the chart reveals.**
 
-The single largest accelerator is the “Discrimination” indicator: an employer whose first CA charge includes an allegation of discriminatory discharge or discipline faces a hazard ratio of 1.68, meaning it experiences the CA-to-RC transition 68% faster than an otherwise similar employer without that allegation. This finding is interpretively robust — a discriminatory termination of an employee visibly active in organizing sends a clear signal to the remaining workforce about management’s willingness to tolerate organizing, often galvanizing rather than deterring further activity. The discrimination effect intensifies dramatically in the Cemex Era period (HR=4.07 when fitted on Cemex Era subset alone).
+The single largest accelerator is the “Discrimination” indicator: an employer whose first CA charge includes an allegation of discriminatory discharge or discipline faces a hazard ratio of 1.68, meaning it experiences the CA-to-RC transition 68% faster than an otherwise similar employer without that allegation. This finding is interpretively robust — a discriminatory termination of an employee visibly active in organizing sends a clear signal to the remaining workforce about management’s willingness to tolerate protected activity, often galvanizing rather than deterring further mobilization. The discrimination effect intensifies dramatically in the Cemex Era period (HR=4.07 when fitted on the Cemex Era subset alone).
 
 “Number of allegations” (HR = 1.24) and “Log employees” (HR = 1.10) are the next two significant accelerators. Each additional allegation in a single charge increases transition hazard by 24%; doubling the number of covered employees (one unit on the log scale) increases hazard by 10%. Both effects are additive: a large employer facing a multi-allegation discrimination charge occupies the highest-risk position in the model.
 
 On the suppressive side, the “Retaliation” indicator (HR = 0.50) appears counterintuitive but is methodologically sound. Retaliation charges under Section 8(a)(1) most frequently arise at workplaces that already have a union — management retaliating against protected concerted activity by existing union members. Such workplaces do not generate new RC petitions (the union is already certified), which mechanically lowers the hazard ratio for this variable.
 
-**What practitioners should see.** This chart provides a case-level risk triage framework. When an ER team receives a new CA charge, the first questions to ask are: Does it include an 8(a)(3) allegation? How many counts does it contain? What is the size of the covered workforce? Affirmative answers to all three questions place the employer in the highest-hazard quadrant. A single-count 8(a)(5) charge at a small facility with no discrimination allegation sits near the other end of the risk spectrum. Prioritizing senior ER attention and legal resources according to this profile — rather than treating all charges equally — is the most operationally efficient application of this model.
+**What practitioners should see.** This chart provides a case-level compliance triage framework. When an ER team receives a new CA charge, the first questions to ask are: Does it include an 8(a)(3) allegation? How many counts does it contain? What is the size of the covered workforce? Affirmative answers to all three questions place the facility in the highest-risk quadrant. Prioritizing senior ER review and fair-treatment remediation according to this profile — rather than treating all charges equally — is the most operationally efficient application of this model.
 
 -----
 
-### Cemex Doctrine as Natural Experiment — Difference-in-Differences
+### Cemex Doctrine as a Natural Experiment — Exploratory Difference-in-Differences
 
-<img width="2067" height="1450" alt="Discrimination -RC Conversion" src="https://github.com/user-attachments/assets/d18da8c8-ca61-4ebb-95b8-355fd779dd87" />
+<img width="2067" height="1450" alt="d3_did_natural_experiment" src="https://github.com/user-attachments/assets/df91af62-76b3-48fb-8c7a-132995a4875b" />
 
-**What this chart shows.** A parallel-trends visualization implementing a Difference-in-Differences (DiD) causal estimation. The August 25, 2023 *Cemex Construction* decision is treated as an exogenous policy shock — employers and unions did not choose its timing, and its effect on enforcement standards was immediate. We compare two matched 12-month cohorts of employers who received their first CA charge: the **Pre-Cemex cohort** (Aug 2022 – Aug 2023, n = 6,289) and the **Cemex Era cohort** (Aug 2023 – Aug 2024, n = 7,243). The outcome is the probability that an RC petition follows the CA charge within 180 days.
+**What this chart shows.** A parallel-trends visualization implementing an exploratory Difference-in-Differences (DiD) estimation. The August 25, 2023 *Cemex Construction* decision is treated as an exogenous policy shift — employers and unions did not choose its timing, and its effect on enforcement standards was immediate. We compare two matched 12-month cohorts of employers who received their first CA charge: the **Pre-Cemex cohort** (Aug 2022 – Aug 2023, n = 6,289) and the **Cemex Era cohort** (Aug 2023 – Aug 2024, n = 7,243). The outcome is the probability that an RC petition follows the CA charge within 180 days.
 
-The horizontal axis shows the two time periods, separated by a dotted GT Focus Gold vertical line marking the Cemex Doctrine effective date. Two trend lines are plotted: the dark gray line tracks the RC conversion rate for employers without discrimination allegations (control group, used to identify general policy-environment shifts), and the GT Navy line tracks employers with discrimination allegations (treatment group). The dashed line shows the counterfactual: what the discrimination cohort’s Cemex Era rate would have been if it had moved in parallel with the no-discrimination control. The vertical Dark Gold arrow at the right of the chart isolates the DiD effect — the gap between the actual Cemex Era rate for the discrimination group and the counterfactual.
+The horizontal axis shows the two time periods, separated by a dotted GT Focus Gold vertical line marking the Cemex Doctrine effective date. Two trend lines are plotted: the dark gray line tracks the RC conversion rate for employers without discrimination allegations (comparison group, used to identify general policy-environment shifts), and the GT Navy line tracks employers with discrimination allegations (treatment group). The dashed line shows the counterfactual: what the discrimination cohort’s Cemex Era rate would have been if it had moved in parallel with the no-discrimination comparison group. The vertical Dark Gold arrow at the right of the chart isolates the DiD difference — the gap between the actual Cemex Era rate for the discrimination group and the counterfactual.
 
 **What the chart reveals.**
 
-In the Pre-Cemex year, employers without discrimination allegations had a 0.301% RC conversion rate within 180 days; those with discrimination allegations had 0.916%. After Cemex, the no-discrimination rate dropped slightly to 0.225% (consistent with broad enforcement-environment factors not specific to discrimination), while the discrimination group rose sharply to 1.466%. The DiD estimate isolates the change attributable specifically to Cemex’s interaction with discrimination cases:
+In the Pre-Cemex year, employers without discrimination allegations had a 0.301% RC conversion rate within 180 days; those with discrimination allegations had 0.916%. After Cemex, the no-discrimination rate dropped slightly to 0.225% (consistent with broad enforcement-environment factors not specific to discrimination), while the discrimination group rose sharply to 1.466%. The DiD estimate isolates the change associated with Cemex’s interaction with discrimination cases:
 
 **+0.627 percentage points (95% CI: [-0.032, +1.308] pp; p = 0.096).**
 
-This is a marginally significant effect (p < .10 but not p < .05). We deliberately report this honestly rather than overstating it. The result is best interpreted as *supportive evidence* that Cemex Doctrine causally amplified the organizing-trigger effect of discrimination cases beyond what general secular trends would predict. Crucially, the DiD result triangulates with the Cox PH finding (HR = 4.07 for discrimination in the Cemex Era period alone) via a completely independent identification strategy. When two methods using different assumptions point in the same direction, confidence in the underlying finding strengthens.
+This is a marginally significant effect (p < .10, with the 95% confidence interval crossing zero). We report this candidly rather than overstating statistical certainty. The result is best interpreted as *suggestive evidence* consistent with the Cemex Doctrine amplifying the organizing-trigger effect of discrimination cases beyond general secular trends. Crucially, the exploratory DiD pattern aligns directionally with the Cox PH finding (HR = 4.07 for discrimination in the Cemex Era period alone) via an independent specification.
 
-**What practitioners should see.** The DiD evidence reinforces the central practical message: discrimination prevention is a high-ROI labor relations investment under the current regulatory regime, and the return has measurably increased since August 2023. A discrimination charge that 18 months ago might have remained an isolated incident is now substantially more likely to catalyze a formal organizing campaign within six months.
-
------
-
-## Repository Structure
-
-```
-nlrb-unionization-risk/
-│
-├── README.md # This file
-│
-├── data/
-│ ├── raw/ # Raw NLRB CSVs (gitignored — too large)
-│ ├── cleaned/
-│ │ ├── combined_panel.csv # Full case-level dataset (266,608 × 22)
-│ │ ├── ulp_panel.csv # ULP cases only — CA + CB (242,406 × 22)
-│ │ └── rc_panel.csv # RC petitions only (24,202 × 22)
-│ └── panel/
-│ └── state_quarter_panel.csv # Aggregated NLRB panel (2,724 × 33)
-│
-├── scripts/
-│ ├── 01_data_cleansing.py # Raw CSV → cleaned case-level datasets
-│ ├── 02_panel_construction.py # Case data → state-quarter panel
-│ ├── 03_analysis.py # Panel regression, survival, threshold, DiD
-│ ├── 04_visualizations.py # All 9 figures (Apple + GT design system)
-│ └── 06_employer_normalization.py # Optional: employer name normalization pipeline
-│
-├── figures/
-│ ├── f1_kpi_summary.png # Executive summary — 6 key metrics
-│ ├── a1_monthly_timeseries.png # Monthly CA + RC filings, 2013–2025
-│ ├── a2_period_bars.png # RC volume & certification rate by regime
-│ ├── b1_state_heatmap.png # Annual RC petitions, top 20 states
-│ ├── b2_southern_heatmap.png # Southern states deep-dive (13 states)
-│ ├── c1_theme_heatmap.png # Allegation theme prevalence by regime
-│ ├── d1_survival_curves.png # Kaplan-Meier: CA → RC transition time
-│ ├── d2_forest_plot.png # Cox PH hazard ratios — forest plot
-│ └── d3_did_natural_experiment.png # Cemex DiD causal estimation
-│
-├── requirements.txt
-├── .gitignore
-└── LICENSE
-```
+**What practitioners should see.** The combined evidence reinforces the central compliance message: fair, consistent disciplinary practices and proactive discrimination prevention are high-impact labor-relations investments, and the escalation stakes surrounding 8(a)(3) charges rose measurably after August 2023.
 
 -----
-
-## Reproducing This Analysis
-
-The cleaned data files (`combined_panel.csv`, `ulp_panel.csv`, `rc_panel.csv`, `state_quarter_panel.csv`) are not committed to the repository because the two largest files exceed GitHub’s 100MB single-file limit. **All cleaned files are regenerated from raw NLRB exports by running the pipeline below.** This is also the recommended way to replicate the analysis from scratch.
-
-1. Download NLRB case data from [NLRB Advanced Search](https://www.nlrb.gov/search/case) — Cases & Decisions → Advanced → All Dates, export as CSV covering the period 2013–2025.
-1. Place raw files in `data/raw/`.
-1. Run the pipeline:
-
-```bash
-pip install -r requirements.txt
-
-# Core pipeline (required)
-python scripts/01_data_cleansing.py --input_dir data/raw --output_dir data/cleaned
-python scripts/02_panel_construction.py --nlrb_path data/cleaned/combined_panel.csv --output_dir data/panel
-python scripts/03_analysis.py --panel_path data/panel/state_quarter_panel.csv --case_path data/cleaned/combined_panel.csv
-python scripts/04_visualizations.py --panel_path data/panel/state_quarter_panel.csv --case_path data/cleaned/combined_panel.csv --output_dir figures
-
-# Optional: enhanced employer matching (improves CA↔RC overlap from 28.7% to 38.7%)
-python scripts/06_employer_normalization.py --input data/cleaned/combined_panel.csv --output data/cleaned/combined_panel_normalized.csv --phase 1+2
-```
-
-After running, the four cleaned/aggregated CSVs and all nine figures will be regenerated locally. The full pipeline runs in approximately 5 minutes on a modern laptop.
-
------
-
 ## How to Use This Data
 
-**For ER/LR practitioners:** Start with `state_quarter_panel.csv`. Filter to your state(s) of interest. Track `ca_count` and `n_coercive_rules` quarter-over-quarter. Combined with chart B2 (Southern Industrial Belt), this lets you benchmark your facility’s region against documented organizing trajectories.
+**For ER/LR practitioners:** Start with `state_quarter_panel.csv`. Filter to your state(s) of interest. Track `ca_count` and `n_coercive_rules` quarter-over-quarter. Combined with chart B2 (Southern Industrial Belt), this lets you benchmark your facility’s region against documented labor-relations trajectories.
 
 **For researchers:** The `combined_panel.csv` file supports case-level analysis. The `Allegations` field can be parsed with simple regex (55 structured phrases) to create binary features for any classification or prediction model.
 
-**For executives:** The key numbers to brief leadership on are these: **248-day median** from first complaint to petition; **55.6% certification rate** in the current regulatory environment; **68% higher petition risk** after a discrimination charge (rising to 4.07× in the Cemex Era regime, with DiD evidence supporting a causal interpretation). These are the inputs to any workforce risk model.
+**For executives:** The key numbers to brief leadership on are these: **248-day median** (~8 months) from first complaint to petition; **55.6% certification rate** in the post-2023 regulatory environment; **68% higher petition hazard** after a discrimination charge (rising to 4.07× in the Cemex Era regime, with exploratory DiD evidence showing a directionally consistent pattern at p = 0.096). These are the inputs to any proactive labor-relations compliance model.
