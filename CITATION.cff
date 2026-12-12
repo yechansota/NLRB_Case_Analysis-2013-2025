@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Analyzing Labor-Relations Conflict and Representation Dynamics from NLRB Case Data (2013 Q1 - 2025 Q3)"
+abstract: "An analysis of NLRB unfair labor practice (CA) charges and representation (RC) petitions from 2013 to 2025, examining how charge types and policy regimes relate to union organizing."
+authors:
+  - family-names: Kim
+    given-names: Yechan
+    alias: Sean Kim
+repository-code: "https://github.com/yechansota/NLRB_Case_Analysis-2013-2025-"
+keywords:
+  - NLRB
+  - labor relations
+  - union organizing
+  - survival analysis
