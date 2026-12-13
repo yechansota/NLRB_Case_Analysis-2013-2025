@@ -18,7 +18,7 @@ Charts produced (9 figures, all PNG):
   a1_monthly_timeseries.png     — Monthly CA + RC trend with COVID marker
   a2_period_bars.png            — Volume bars + certification rate line
   b1_state_heatmap.png          — Top 20 states × 4 admin periods
-  b2_southern_heatmap.png       — 13 Southern states × 4 admin periods
+  b2_southern_heatmap.png       — 14 Southern states × 4 admin periods
   c1_theme_heatmap.png          — Allegation themes × 4 admin periods
   d1_survival_curves.png        — Kaplan-Meier CA → RC survival curves
   d2_forest_plot.png            — Cox PH hazard ratios (allegation factors only)
@@ -363,7 +363,7 @@ def chart_b1_state_heatmap(panel: pd.DataFrame, output_dir: str) -> None:
 
 
 # ============================================================
-# B2. Southern States Heatmap (13 states + Industrial Belt highlight)
+# B2. Southern States Heatmap (14 states + Industrial Belt highlight)
 # ============================================================
 SOUTHERN_STATES = ["AL", "AR", "FL", "GA", "KY", "LA", "MS",
                    "NC", "OK", "SC", "TN", "TX", "VA", "WV"]
@@ -371,7 +371,7 @@ INDUSTRIAL_BELT = ["KY", "TN", "GA", "AL", "SC", "NC", "MS"]
 
 
 def chart_b2_southern_heatmap(cases: pd.DataFrame, output_dir: str) -> None:
-    """13 Southern states × 4 admin periods, Industrial Belt highlighted."""
+    """14 Southern states × 4 admin periods, Industrial Belt highlighted."""
     rc = cases[cases["case_subtype"] == "RC"].copy()
     rc_south = rc[rc["state"].isin(SOUTHERN_STATES)].copy()
 
