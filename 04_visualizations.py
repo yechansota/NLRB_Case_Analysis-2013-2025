@@ -92,6 +92,18 @@ PERIOD_LABELS = {
 }
 
 # COVID annotation dates
+# Admin period boundaries (same as 01_data_cleansing.py)
+PERIOD_BOUNDS = {
+    "1_Pro-Labor_Expansion": ("2013-01-01", "2017-01-19"),
+    "2_Employer-Favorable":  ("2017-01-20", "2021-01-19"),
+    "3_Labor_Restoration":   ("2021-01-20", "2023-08-24"),
+    "4_Cemex_Era":           ("2023-08-25", "2025-09-30"),
+}
+PERIOD_YEARS = {
+    k: ((pd.Timestamp(e) - pd.Timestamp(b)).days + 1) / 365.25
+    for k, (b, e) in PERIOD_BOUNDS.items()
+}
+
 COVID_DECLARE = pd.Timestamp("2020-03-11")  # WHO pandemic declaration
 COVID_END     = pd.Timestamp("2020-09-30")  # acute disruption period end
 
@@ -136,12 +148,13 @@ def apply_apple_style():
 # ============================================================
 def chart_f1_kpi_summary(output_dir: str) -> None:
     kpis = [
-        ("253 days",  "Median CA → RC\ntransition time"),
-        ("56.5%",     "Cemex Era\ncertification rate"),
-        ("1.63×",     "Hazard ratio\n(discrimination cases)"),
-        ("+56.4%",    "RC petition surge\n2021 → 2022"),
-        ("29.6%",     "RC workplaces with\nprior ULP history"),
-        ("5.65×",     "Cemex Era discrimination\nhazard ratio"),
+        # Values from 03_analysis.py output (2013 Q1 – 2025 Q3 data)
+        ("250 days",  "Median CA → RC\ntransition time"),
+        ("55.4%",     "Cemex Era\ncertification rate"),
+        ("1.69×",     "Hazard ratio\n(discrimination cases)"),
+        ("+56.8%",    "RC petition surge\n2021 → 2022"),
+        ("11.2%",     "RC employers with a CA\nin the prior 3 years"),
+        ("3.45×",     "Cemex Era discrimination\nhazard ratio"),
     ]
 
     fig, axes = plt.subplots(2, 3, figsize=(14, 7.5))
@@ -284,10 +297,10 @@ def chart_a2_period_bars(cases: pd.DataFrame, output_dir: str) -> None:
     ax2.plot(x, df["cert_rate"], color=COLORS["secondary"],
              marker="o", markersize=10, linewidth=2.2, zorder=5)
 
-    # Percentage labels ABOVE the dots (centered on x-position)
+    # Percentage labels BELOW the dots so they never collide with bar labels
     for xi, val in zip(x, df["cert_rate"]):
-        ax2.text(xi, val + 1.2, f"{val:.1f}%",
-                 ha="center", va="bottom",
+        ax2.text(xi, val - 1.2, f"{val:.1f}%",
+                 ha="center", va="top",
                  fontsize=12, color=COLORS["secondary"], fontweight=600)
 
     ax2.set_ylabel("Certification rate (%)", fontsize=13,
@@ -315,8 +328,7 @@ def chart_b1_state_heatmap(panel: pd.DataFrame, output_dir: str) -> None:
     panel_copy = panel.copy()
     panel_copy["period_label"] = panel_copy["admin_period"].map(PERIOD_LABELS)
 
-    period_years = {"Pro-Labor Expansion": 2.05, "Employer-Favorable": 4.0,
-                     "Labor Restoration": 2.6, "Cemex Era": 1.35}
+    period_years = {PERIOD_LABELS[k]: v for k, v in PERIOD_YEARS.items()}
 
     pivot = panel_copy.groupby(["state", "period_label"])["rc_count"].sum().unstack(fill_value=0)
     for col in pivot.columns:
@@ -336,7 +348,8 @@ def chart_b1_state_heatmap(panel: pd.DataFrame, output_dir: str) -> None:
     im = ax.imshow(top20.values, cmap=gt_cmap, aspect="auto", vmin=0)
 
     ax.set_xticks(range(len(top20.columns)))
-    ax.set_xticklabels(top20.columns, fontsize=12, rotation=0)
+    ax.set_xticklabels([c.replace(" ", "\n", 1) for c in top20.columns],
+                       fontsize=12, rotation=0)
     ax.set_yticks(range(len(top20.index)))
     ax.set_yticklabels(top20.index, fontsize=13, fontweight=500)
 
@@ -375,8 +388,7 @@ def chart_b2_southern_heatmap(cases: pd.DataFrame, output_dir: str) -> None:
     rc = cases[cases["case_subtype"] == "RC"].copy()
     rc_south = rc[rc["state"].isin(SOUTHERN_STATES)].copy()
 
-    period_years = {"1_Pro-Labor_Expansion": 2.05, "2_Employer-Favorable": 4.0,
-                     "3_Labor_Restoration": 2.6, "4_Cemex_Era": 1.35}
+    period_years = PERIOD_YEARS
 
     pivot = rc_south.groupby(["state", "admin_period"]).size().unstack(fill_value=0)
     for period in pivot.columns:
@@ -399,7 +411,8 @@ def chart_b2_southern_heatmap(cases: pd.DataFrame, output_dir: str) -> None:
     im = ax.imshow(pivot.values, cmap=gt_cmap, aspect="auto", vmin=0)
 
     ax.set_xticks(range(len(pivot.columns)))
-    ax.set_xticklabels(pivot.columns, fontsize=12)
+    ax.set_xticklabels([c.replace(" ", "\n", 1) for c in pivot.columns],
+                       fontsize=12)
     ax.set_yticks(range(len(pivot.index)))
     ax.set_yticklabels(list(pivot.index), fontsize=13)
 
@@ -510,7 +523,7 @@ def chart_d1_survival(cases: pd.DataFrame, output_dir: str) -> None:
     surv["event"] = surv["rc_date"].notna().astype(int)
     surv["rc_date"] = surv["rc_date"].fillna(pd.Timestamp("2025-09-30"))
     surv["duration"] = (surv["rc_date"] - surv["ca_date"]).dt.days
-    surv = surv[(surv["duration"] > 0) & (surv["ca_date"] >= "2015-01-01")]
+    surv = surv[surv["duration"] > 0]
     surv["duration_capped"] = surv["duration"].clip(upper=1095)
     surv.loc[surv["duration"] > 1095, "event"] = 0
 
@@ -562,7 +575,7 @@ def chart_d2_forest_plot(cases: pd.DataFrame, output_dir: str) -> None:
     surv["event"] = surv["rc_date"].notna().astype(int)
     surv["rc_date"] = surv["rc_date"].fillna(pd.Timestamp("2025-09-30"))
     surv["duration"] = (surv["rc_date"] - surv["ca_date"]).dt.days
-    surv = surv[(surv["duration"] > 0) & (surv["ca_date"] >= "2015-01-01")]
+    surv = surv[surv["duration"] > 0]
     surv["duration_capped"] = surv["duration"].clip(upper=1095)
     surv.loc[surv["duration"] > 1095, "event"] = 0
 
@@ -669,7 +682,8 @@ def chart_d3_did_natural_experiment(cases: pd.DataFrame, output_dir: str) -> Non
     Outcome: P(RC petition within 180 days)
     Treatment indicator: presence of 8(a)(3) discrimination allegation.
 
-    DiD estimate: +0.63pp, block-bootstrap 95% CI [-0.03, +1.31], p = 0.062
+    Confidence interval and p-value from a state-clustered bootstrap
+    (2000 draws, same seed as 03_analysis.py).
     """
     cases["employer_key"] = (
         cases["Case Name"].str.strip().str.upper() + "|" + cases["state"].str.strip()
@@ -713,6 +727,26 @@ def chart_d3_did_natural_experiment(cases: pd.DataFrame, output_dir: str) -> Non
     pre  = compute_rates(pre_ca)
     post = compute_rates(post_ca)
 
+    # State-clustered bootstrap for the DiD estimate
+    def did_of(frame):
+        r = frame.groupby(["post", "discrim"])["y"].mean()
+        return (r[(1, 1)] - r[(0, 1)]) - (r[(1, 0)] - r[(0, 0)])
+
+    both = pd.concat([pre_ca.assign(post=0), post_ca.assign(post=1)])
+    both = both.merge(first_rc, on="employer_key", how="left")
+    gap = (both["rc_date"] - both["ca_date"]).dt.days
+    both["y"] = (both["rc_date"].notna() & (gap > 0) & (gap <= 180)).astype(int) * 100
+    both["discrim"] = both["alleg"].str.contains(r"8\(a\)\(3\)", na=False).astype(int)
+    rng = np.random.default_rng(20261214)
+    groups = {st: g for st, g in both.groupby("state")}
+    states = np.array(list(groups))
+    boot = np.array([
+        did_of(pd.concat([groups[st] for st in rng.choice(states, len(states))]))
+        for _ in range(2000)
+    ])
+    ci_lo, ci_hi = np.percentile(boot, [2.5, 97.5])
+    p_boot = 2 * min((boot <= 0).mean(), (boot >= 0).mean())
+
     # DiD components
     counterfactual_post = pre["discrim"] + (post["no_discrim"] - pre["no_discrim"])
     did_pp = post["discrim"] - counterfactual_post
@@ -754,7 +788,7 @@ def chart_d3_did_natural_experiment(cases: pd.DataFrame, output_dir: str) -> Non
     ax.annotate("", xy=(1.04, discrim_y[1]), xytext=(1.04, counterfactual_post),
                 arrowprops=dict(arrowstyle="<->", color=COLORS["primary_dark"], lw=2.5))
     ax.text(1.085, (discrim_y[1] + counterfactual_post) / 2,
-            f"DiD effect\n+{did_pp:.2f} pp\n(p = 0.062)",
+            f"DiD effect\n+{did_pp:.2f} pp\n(p = {p_boot:.3f})",
             fontsize=11, color=COLORS["primary_dark"], fontweight=600,
             ha="left", va="center", linespacing=1.4)
 
@@ -781,7 +815,8 @@ def chart_d3_did_natural_experiment(cases: pd.DataFrame, output_dir: str) -> Non
 
     fig.text(0.5, -0.02,
              f"Matched 12-month windows on either side of the Aug 25, 2023 Cemex Doctrine. "
-             f"n = {n_total:,} employers. Block-bootstrap 95% CI: [-0.03, +1.31] pp.",
+             f"n = {n_total:,} employers. State-clustered bootstrap 95% CI: "
+             f"[{ci_lo:+.2f}, {ci_hi:+.2f}] pp.",
              ha="center", fontsize=9.5, color=COLORS["ink_muted_48"], style="italic")
 
     fig.savefig(os.path.join(output_dir, "d3_did_natural_experiment.png"))
