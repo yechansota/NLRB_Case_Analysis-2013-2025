@@ -45,7 +45,7 @@ ADMIN_PERIODS = [
     ("1_Pro-Labor_Expansion", pd.Timestamp("2013-01-01"), pd.Timestamp("2017-01-19")),
     ("2_Employer-Favorable",  pd.Timestamp("2017-01-20"), pd.Timestamp("2021-01-19")),
     ("3_Labor_Restoration",   pd.Timestamp("2021-01-20"), pd.Timestamp("2023-08-24")),
-    ("4_Cemex_Era",           pd.Timestamp("2023-08-25"), pd.Timestamp("2024-12-31")),
+    ("4_Cemex_Era",           pd.Timestamp("2023-08-25"), pd.Timestamp("2025-09-30")),
 ]
 
 OUTPUT_COLUMNS = [

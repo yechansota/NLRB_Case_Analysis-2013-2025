@@ -116,7 +116,7 @@ def process_qwi(qwi_path: str) -> pd.DataFrame:
     """
     qwi = pd.read_csv(qwi_path, low_memory=False)
     qwi_s = qwi[
-        (qwi["geo_level"] == "S") & (qwi["year"] >= 2015) & (qwi["year"] <= 2024)
+        (qwi["geo_level"] == "S") & (qwi["year"] >= 2015) & (qwi["year"] <= 2025)
     ].copy()
     qwi_s["state"] = qwi_s["geography"].astype(int).map(FIPS_TO_STATE)
     qwi_s["quarter"] = qwi_s["year"].astype(str) + "Q" + qwi_s["quarter"].astype(str)

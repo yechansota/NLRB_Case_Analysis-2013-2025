@@ -189,7 +189,7 @@ def chart_a1_timeseries(cases: pd.DataFrame, output_dir: str) -> None:
         ("2013-01-01", "2017-01-19", COLORS["parchment"], "Pro-Labor Expansion"),
         ("2017-01-20", "2021-01-19", "#f0f0f0",            "Employer-Favorable"),
         ("2021-01-20", "2023-08-24", COLORS["parchment"], "Labor Restoration"),
-        ("2023-08-25", "2024-12-31", "#e8e8ed",            "Cemex Era"),
+        ("2023-08-25", "2025-09-30", "#e8e8ed",            "Cemex Era"),
     ]
     for start, end, color, _ in shading:
         ax1.axvspan(pd.Timestamp(start), pd.Timestamp(end),
@@ -229,7 +229,7 @@ def chart_a1_timeseries(cases: pd.DataFrame, output_dir: str) -> None:
                  ha="center", va="top", fontsize=9, color=COLORS["ink_muted_48"],
                  fontstyle="italic", zorder=5)
 
-    ax1.set_title("Monthly NLRB Filings, 2013–2024",
+    ax1.set_title("Monthly NLRB Filings, 2013–2025 Q3",
                   fontsize=24, fontweight=600, color=COLORS["ink"],
                   pad=18)
 
@@ -508,7 +508,7 @@ def chart_d1_survival(cases: pd.DataFrame, output_dir: str) -> None:
 
     surv = first_ca.merge(first_rc, on="employer_key", how="left")
     surv["event"] = surv["rc_date"].notna().astype(int)
-    surv["rc_date"] = surv["rc_date"].fillna(pd.Timestamp("2024-12-31"))
+    surv["rc_date"] = surv["rc_date"].fillna(pd.Timestamp("2025-09-30"))
     surv["duration"] = (surv["rc_date"] - surv["ca_date"]).dt.days
     surv = surv[(surv["duration"] > 0) & (surv["ca_date"] >= "2015-01-01")]
     surv["duration_capped"] = surv["duration"].clip(upper=1095)
@@ -560,7 +560,7 @@ def chart_d2_forest_plot(cases: pd.DataFrame, output_dir: str) -> None:
         first_rc, on="employer_key", how="left"
     )
     surv["event"] = surv["rc_date"].notna().astype(int)
-    surv["rc_date"] = surv["rc_date"].fillna(pd.Timestamp("2024-12-31"))
+    surv["rc_date"] = surv["rc_date"].fillna(pd.Timestamp("2025-09-30"))
     surv["duration"] = (surv["rc_date"] - surv["ca_date"]).dt.days
     surv = surv[(surv["duration"] > 0) & (surv["ca_date"] >= "2015-01-01")]
     surv["duration_capped"] = surv["duration"].clip(upper=1095)

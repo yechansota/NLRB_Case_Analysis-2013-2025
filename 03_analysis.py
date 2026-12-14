@@ -133,7 +133,7 @@ def run_survival_analysis(cases: pd.DataFrame) -> None:
 
     surv = first_ca.merge(first_rc, on="employer_key", how="left")
     surv["event"] = surv["rc_date"].notna().astype(int)
-    surv["rc_date"] = surv["rc_date"].fillna(pd.Timestamp("2024-12-31"))
+    surv["rc_date"] = surv["rc_date"].fillna(pd.Timestamp("2025-09-30"))
     surv["duration"] = (surv["rc_date"] - surv["ca_date"]).dt.days
     surv = surv[(surv["duration"] > 0) & (surv["ca_date"] >= "2015-01-01")]
     surv["duration_capped"] = surv["duration"].clip(upper=1095)
