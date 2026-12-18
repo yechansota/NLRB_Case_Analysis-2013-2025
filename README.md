@@ -211,6 +211,7 @@ In relative terms, discrimination allegations roughly tripled the 180-day RC con
 |**Difference-in-Differences** |Exploratory quasi-experimental estimation of Cemex Doctrine interaction |Matched 12-month windows, difference in group means with state-clustered bootstrap (2,000 draws)|
 |**Kruskal-Wallis** |Compare distributions across regimes |Non-parametric test for monthly RC filing counts |
 |**Chi-Square** |Compare certification rates across regimes |Contingency table analysis |
+|**Robustness checks** (`07_robustness.py`) |Test the panel and survival results against alternative specifications |Two-way fixed effects with lagged RC, reverse-direction model, PPML, national interrupted time series with Newey-West errors; Cox confidence intervals, Schoenfeld test, discrimination × period interaction, missing-size indicator, 2013 burn-in, DiD cell counts |
 
 ### Policy Regime Boundary Dates
 
