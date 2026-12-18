@@ -223,6 +223,46 @@ def run_survival_robustness(cases: pd.DataFrame) -> None:
         name = v if isinstance(v, str) else v[0]
         print(f"  {name:<26} chi2 = {r['test_statistic']:7.2f}  p = {r['p']:.3f}")
 
+    banner("B2b. Time-varying effects: early vs. late follow-up, strata by period")
+    split_day = 180
+    rows = []
+    for r in d.assign(ca_period=s.loc[d.index, "ca_period"]).itertuples(index=False):
+        dur, ev = r.duration_capped, r.event
+        base = {c: getattr(r, c) for c in BASE_COVARIATES if c not in PERIOD_DUMMIES.values()}
+        base["ca_period"] = r.ca_period
+        if dur <= split_day:
+            rows.append({**base, "start": 0, "stop": dur, "event": ev, "late": 0})
+        else:
+            rows.append({**base, "start": 0, "stop": split_day, "event": 0, "late": 0})
+            rows.append({**base, "start": split_day, "stop": dur, "event": ev, "late": 1})
+    ep = pd.DataFrame(rows)
+    ep["id"] = 0
+    tv_terms = ["is_discrimination", "is_bargaining", "ln_employees"]
+    for c in tv_terms:
+        ep[f"{c}_late"] = ep[c] * ep["late"]
+    from lifelines import CoxTimeVaryingFitter
+    ctv = CoxTimeVaryingFitter()
+    cols = ([c for c in BASE_COVARIATES if c not in PERIOD_DUMMIES.values()]
+            + [f"{c}_late" for c in tv_terms])
+    ep["id"] = (ep["start"] == 0).cumsum()
+    ctv.fit(ep[["id", "start", "stop", "event", "ca_period"] + cols], id_col="id",
+            event_col="event", start_col="start", stop_col="stop", strata=["ca_period"])
+    print(f"  Split at day {split_day}; baseline hazard stratified by admin period")
+    summ = ctv.summary
+    for c in tv_terms:
+        b_early = summ.loc[c, "coef"]
+        b_diff = summ.loc[f"{c}_late", "coef"]
+        p_diff = summ.loc[f"{c}_late", "p"]
+        v = pd.DataFrame(np.asarray(ctv.variance_matrix_), index=summ.index,
+                         columns=summ.index)
+        se_late = np.sqrt(v.loc[c, c] + v.loc[f"{c}_late", f"{c}_late"]
+                          + 2 * v.loc[c, f"{c}_late"])
+        b_late = b_early + b_diff
+        lo_e, hi_e = summ.loc[c, "exp(coef) lower 95%"], summ.loc[c, "exp(coef) upper 95%"]
+        print(f"  {c:<22} HR days 1-{split_day} = {np.exp(b_early):.2f} [{lo_e:.2f}, {hi_e:.2f}]"
+              f"  HR after = {np.exp(b_late):.2f} [{np.exp(b_late - 1.96 * se_late):.2f},"
+              f" {np.exp(b_late + 1.96 * se_late):.2f}]  p(change) = {p_diff:.3f}")
+
     banner("B3. Discrimination x admin period interaction")
     s2 = s.copy()
     inter = []
